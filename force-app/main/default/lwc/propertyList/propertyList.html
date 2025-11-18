@@ -1,0 +1,15 @@
+<template>
+    <lightning-card title="List of Properties">
+        <template if:true={properties.data}>
+            <template for:each={properties.data} for:item="prop">
+                <p key={prop.Id}>
+                    {prop.Name} — {prop.City__c} — {prop.Price__c} MAD
+                </p>
+            </template>
+        </template>
+
+        <template if:true={properties.error}>
+            <p>Erreur lors du chargement des données.</p>
+        </template>
+    </lightning-card>
+</template>
